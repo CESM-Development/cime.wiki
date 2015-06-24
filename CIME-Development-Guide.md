@@ -1,10 +1,16 @@
 # CIME Development Guide
 
-## Integration
+## Pre-Integration testing
 
 Requests to merge changes into the CIME trunk are done by submitting a pull request on github.
 
-Prior to integration and accepting a pull request, the CIME standalone tests need to be run:
+Prior to integration and accepting a pull request:
+
+* CIME unit tests need to be run:
+
+    TODO - pfunit, perl and python tests need to be documented.
+
+* CIME standalone tests need to be run:
 
     ./create_test \
         -component drv \
@@ -13,3 +19,4 @@ Prior to integration and accepting a pull request, the CIME standalone tests nee
         -xml_category prealpha \
         -xml_list ../driver_cpl/cimetest/testlist_drv.xml \
         -testroot /some/path/tests-cime-27dbd045 -testid 27dbd045
+
