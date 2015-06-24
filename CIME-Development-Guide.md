@@ -8,10 +8,11 @@ Prior to integration and accepting a pull request:
 
 * CIME unit tests need to be run:
 
-    TODO - pfunit, perl and python tests need to be documented.
+    TODO - fortran/pfunit, perl and python tests need to be documented.
 
 * CIME standalone tests need to be run:
 
+```bash
     ./create_test \
         -component drv \
         -xml_mach yellowstone \
@@ -19,4 +20,4 @@ Prior to integration and accepting a pull request:
         -xml_category prealpha \
         -xml_list ../driver_cpl/cimetest/testlist_drv.xml \
         -testroot /some/path/tests-cime-27dbd045 -testid 27dbd045
-
+```
