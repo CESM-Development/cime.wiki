@@ -10,7 +10,7 @@ Prior to integration and accepting a pull request:
 
     TODO - fortran/pfunit, perl and python tests need to be documented.
 
-* CIME standalone tests need to be run:
+* CIME standalone tests need to be run from the CIME/scripts directory:
 
 ```bash
     ./create_test \
@@ -20,4 +20,9 @@ Prior to integration and accepting a pull request:
         -xml_category prealpha \
         -xml_list ../driver_cpl/cimetest/testlist_drv.xml \
         -testroot /some/path/tests-cime-27dbd045 -testid 27dbd045
+```
+To check results:
+```bash
+    cd /some/path/tests-cime-27dbd045
+    ./cs.status
 ```
