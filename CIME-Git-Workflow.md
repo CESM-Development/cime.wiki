@@ -342,12 +342,12 @@ This page is for integrators who will be bringing in code or changes to code fro
 
 ### Some Terminology
 
-* <external-subdir> - refers to the place in the CIME tree where the external code resides (or will reside).
-* <external_name> - is a name you give to the external so that you can refer to the external repository. Note that <external_name> can be a branch name, a commit, or a tag name.
-* <external_url> - is the URL for the external repository.
-* <external_commit> - refers to a branch name (<external_url>/<branch_name>), a commit, or a tag name from the external repository.
-* <external_branchname> - refers to local branch created with git subtree split. In preparation for merging with an upstream repository.
-* <external_mergebranch> - refers to the branch on the external used for merging changes. Depending on the rules for the external, this may be master or an integration branch.
+* external-subdir - refers to the place in the CIME tree where the external code resides (or will reside).
+* external_name - is a name you give to the external so that you can refer to the external repository. Note that external_name can be a branch name, a commit, or a tag name.
+* external_url - is the URL for the external repository.
+* external_commit - refers to a branch name (<external_url>/<branch_name>), a commit, or a tag name from the external repository.
+* external_branchname - refers to local branch created with git subtree split. In preparation for merging with an upstream repository.
+* external_mergebranch - refers to the branch on the external used for merging changes. Depending on the rules for the external, this may be master or an integration branch.
 
 ### Merge changes from external into CIME subtree (typical workflow)
 
