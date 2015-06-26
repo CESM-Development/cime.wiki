@@ -1,5 +1,4 @@
 # CIME Git Workflow
-** UNDER CONSTRUCTION **
 
 ## Introduction
 
