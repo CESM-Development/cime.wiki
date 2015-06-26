@@ -3,7 +3,7 @@
 
 ## Introduction
 
-This document describes the Git and GitHub workflow for developers of the CESM fork of the Common Infrastructure for Modeling the Earth (CIME). As a basis for common understanding of the CESM CIME workflow, we recommend all developers start by reading, at a minimum, chapters 1-3 of the online Pro Git book. The first two sections of chapter 6 may also help you to get acquainted with GitHub.
+This document describes the Git and GitHub workflow for developers of the CESM fork of the Common Infrastructure for Modeling the Earth (CIME). As a basis for common understanding of the CESM CIME workflow, we recommend all developers start by reading, at a minimum, chapters 1-3 of the online [online Pro Git book](https://git-scm.com/book/en/v2). The first two sections of chapter 6 may also help you to get acquainted with GitHub.
 
 Once familiar with the basic concepts of git, these commands are available for quick reference.
 
@@ -28,6 +28,7 @@ Figure 1 below graphically illustrates some of the transactions that take place 
 * local - The local repository on a particular machine
 
 	  
+![Figure 1](http://www.cesm.ucar.edu/models/cesm2.0/images/cime_git_workflow.png)
 Figure 1
 
 
