@@ -1,28 +1,53 @@
-# CESM-Development/CIME Git Workflow
+# CIME Git Workflow
 ** UNDER CONSTRUCTION **
 
-## Table of Contents
+## Introduction
 
-### Introduction
+This document describes the Git and GitHub workflow for developers of the CESM fork of the Common Infrastructure for Modeling the Earth (CIME). As a basis for common understanding of the CESM CIME workflow, we recommend all developers start by reading, at a minimum, chapters 1-3 of the online Pro Git book. The first two sections of chapter 6 may also help you to get acquainted with GitHub.
+
+Once familiar with the basic concepts of git, these commands are available for quick reference.
+
 `$ git help`
 
-`$ git help [COMMAND]`
+`$ git help <COMMAND>`
+
+This workflow assumes that you already have your own personal GitHub account, and that you are using Git 2.0 or later. To check the version of Git:
 
 `$ git --version`
 
+On some systems, you may need to load a module. On yellowstone, the command is
+
 `$ module load git`
 
-### General Workflow
-**1. Configure Git (one time)**
+(Note that on yellowstone as of May 2015, version 1.7.1 seems to be the default version at login, but “module load git” switches this to version 2.3.0). 
 
-Required settings:
+Figure 1 below graphically illustrates some of the transactions that take place when interacting with local and remote repositories. Terms referenced in the figure are also referred to throughout this document as follows:
+
+* upstream - CESM-Development/CIME github or remote repository
+* origin - Personal fork of the upstream repository
+* local - The local repository on a particular machine
+
+	  
+Figure 1
+
+
+## General Workflow
+
+### Configure Git (one time)
+
+Git needs to be configured once locally on each machine for each developer. The global configuration file is stored in $HOME/.gitconfig.
+
+**Required settings:**
+
 `$ git config --global user.name "Your Name"`
 
 `$ git config --global user.email you@yourdomain.com`
 
-`$ git config --global push.default simple`
+`$ git config --global push.default simple `
 
-Convenient (but not required) settings:
+The “push.default simple” configuration ensures that only the currently checked out local branch will be pushed to the remote repository (i.e. your fork on GitHub). This setting is unnecessary for Git 2.0 or later, but it helps when using a slightly older version. If there is a problem with this setting, it may be because your version of Git is very out-of-date, and you need to find or acquire a new version on your system.
+
+**Convenient (but not required) settings:**
 
 `$ git config --global color.ui true # note - true is the default`
 
@@ -30,235 +55,15 @@ Convenient (but not required) settings:
 
 `$ git config --global diff.algorithm histogram`
 
-**2. Forking the CIME GitHub repository (usually just one time)**
-
-**3. Creating a local CIME repository**
-
-`$ git clone https://github.com/username/cime [local-repo-name]`
-
-`$ cd [local-repo-name]`
-
-**4. Create a branch in your local CIME repository**
-
-To see what branches are available locally:
-
-`$ git branch --list`
-
-To see what tags are available:
-
-`$ git tag --list`
-
-To see all branches locally and remotely:
-
-`$ git branch --list --all`
-
-To create a branch locally:
-
-To create a new branch from the master and check it out:
-
-`$ git checkout master`
-
-`$ git branch my-new-feature`
-
-`$ git checkout my-new-feature`
-
-`$ git checkout -b my-new-feature master`
-
-To create a new branch starting from an existing tag or branch, and check it out:
-
-`$ git branch my-old-feature some-tag-or-branch`
-
-`$ git checkout my-old-feature`
-
-`$ git checkout -b my-old-feature some-tag-or-branch`
-
-To switch to an existing branch:
-
-`$ git checkout my-new-feature`
-
-To delete an existing branch:
-
-`$ git checkout my-old-feature`
-
-`$ git branch -d my-new-feature`
-
-**5. Make a change and then commit that change locally**
-
-`$ git status`
-
-`$ git add filename1 filename2`
-
-`$ git status`
-
-`$ git reset filename2`
-
-`$ git status`
-
-`$ git checkout filename2`
-
-`$ git rm filename3`
-
-`$ git mv path/to/source destination/path`
-
-`$ git commit`
-
-`$ git tag -a [tagname]`
-
-`$ git tag -d [tagname]`
-
-**6. Determining what has changed using diff**
-
-To see the difference between the working copy and staging area:
-
-`$ git diff`
-
-To see the difference between the staging area and the head of the branch:
-
-`$ git diff --staged`
-
-To see how the working copy differs from the head of the branch:
-
-`$ git diff HEAD`
-
-To see the difference between the working copy and a tag (or branch):
-
-`$ git diff cimex.y.z`
-
-To view a summary of the overall state of your local repo:
-
-`$ git status`
-
-**7. Updating your local repo with the latest changes**
-
-`$ git remote add upstream https://github.com/CESM-Development/cime`
-
-To get the latest data from the GitHub remote:
-
-`$ git fetch origin`
-
-`$ git fetch upstream`
-
-**8. Merge upstream changes into your local branch**
-
-`$ git merge upstream/master`
-
-**9. Push your branch back to the remote GitHub fork (“origin”)**
-
-`$ git push origin my-new-feature`
-
-`$ git push origin feature-v01`
-
-`$ git fetch origin`
-
-`$ git branch my-new-feature origin/my-new-feature`
-
-**10. Submit a pull request to merge your branch back into the upstream remote**
-
-To create a new tag after accepting a pull request
-
-`$ git tag -a <tagname>`
-
-`$ git push origin <tagname>`
-
-**11. Update the test database plans pages**
-
-**12. Using git subtrees**
-
-Managing Externals in CIME using git subtrees
-
-Some Terminology
-
-1. Merge changes from external into CIME subtree (typical workflow)
-
-`$ git remote add -f --tags <external_name> <external_url>`
-
-`$ git subtree pull --squash --prefix=externals/<external_subdir> <external_name> <external_commit>`
-
-`$ git commit`
-
-2. Push changes from a CIME subtree upstream to an external repo
-
-`$ git remote`
-
-`$ git remote add -f --tags <external_name> <external_url>`
-
-`$git subtree push --prefix externals/<external_subdir> <external_name> <external_mergebranch>`
-
-Advanced Topics
-
-1. Insert new external subtree into CIME (one-time setup)
-$ git remote add -f --tags <external_name> <external_url>
-$ git subtree add --squash --prefix=externals/<external_subdir> <external_name> <external_commit>
-$ git commit
-2. Replace original (unmodified) CIME code with external subtree (one-time setup)
-$ cd <external-subdir>
-$ git diff --name-only <tag_name>
-$ git remote add -f --tags <external_name> <external_url>
-$ git remote add -f --tags MCTorigin https://github.com/MCSclimate/MCT
-$ git rm -r <external-subdir>
-FAQs
-$ git help
-$ git help <COMMAND>
-$ git help tag
-
-
-Introduction
-
-This document describes the Git and GitHub workflow for developers of the CESM fork of the Common Infrastructure for Modeling the Earth (CIME). As a basis for common understanding of the CESM CIME workflow, we recommend all developers start by reading, at a minimum, chapters 1-3 of the online Pro Git book. The first two sections of chapter 6 may also help you to get acquainted with GitHub.
-
-Once familiar with the basic concepts of git, these commands are available for quick reference.
-$ git help
-$ git help <COMMAND>
-
-This workflow assumes that you already have your own personal GitHub account, and that you are using Git 2.0 or later. To check the version of Git:
-
-$ git --version
-
-On some systems, you may need to load a module. On yellowstone, the command is
-
-$ module load git
-
-(Note that on yellowstone as of May 2015, version 1.7.1 seems to be the default version at login, but “module load git” switches this to version 2.3.0). 
-
-Figure 1 below graphically illustrates some of the transactions that take place when interacting with local and remote repositories. Terms referenced in the figure are also referred to throughout this document as follows:
-
-upstream
-CESM-Development/CIME github or remote repository
-origin
-Personal fork of the upstream repository
-local
-The local repository on a particular machine
-
-	  Figure 1
-
-
-General Workflow
-1. Configure Git (one time)
-
-Git needs to be configured once locally on each machine for each developer. The global configuration file is stored in $HOME/.gitconfig.
-
-Required settings:
-
-$ git config --global user.name "Your Name"
-$ git config --global user.email you@yourdomain.com
-$ git config --global push.default simple 
-
-The “push.default simple” configuration ensures that only the currently checked out local branch will be pushed to the remote repository (i.e. your fork on GitHub). This setting is unnecessary for Git 2.0 or later, but it helps when using a slightly older version. If there is a problem with this setting, it may be because your version of Git is very out-of-date, and you need to find or acquire a new version on your system.
-
-Convenient (but not required) settings:
-
-$ git config --global color.ui true # note - true is the default
-$ git config --global core.editor [editor of your choice: emacs, vi, vim, etc]
-$ git config --global diff.algorithm histogram
-
 Note that if you use typical *nix environment variables to set an editor (e.g. using $EDITOR), Git will pick that up automatically even if you don’t add a setting to .gitconfig.
 
 The diff.algorithm option will generate better patches than the default.
 
-TODO: Git needs to be setup once per clone to use any CIME specific commit templates and hooks.
+Git needs to be setup once per clone to use any CIME specific commit templates and hooks.
 
 See also: Pro Git, section 1.6
-2. Forking the CIME GitHub repository (usually just one time)
+
+### Forking the CIME GitHub repository (usually just one time)
 
 Fork a copy on GitHub from the upstream repo by going to 
 
@@ -268,44 +73,57 @@ and clicking on the “Fork” button in the upper right corner of the repositor
 
 See also: Pro Git section 6.2
 
-3. Creating a local CIME repository
+### Creating a local CIME repository
 
 Clone the remote fork to your local machine. The GitHub fork is your “origin” and the local repository is referred to as “local repo-name”.
 
-$ git clone https://github.com/username/cime [local-repo-name]
-$ cd [local-repo-name]
+`$ git clone https://github.com/username/cime [local-repo-name]`
+
+`$ cd [local-repo-name]`
 
 If you don’t specify a local-repo-name on the command line then the default directory created is “cime”. For this document, we assume that the “local” directory is called “cime”. 
 
 See also: Pro Git, section 2.1
-4. Create a branch in your local CIME repository
+
+### Create a branch in your local CIME repository
 
 First, query your local and remote repo for available branches.
-To see what branches are available locally:
-$ git branch --list 
 
-To see what tags are available:
-$ git tag --list
+**To see what branches are available locally:**
 
-To see all branches locally and remotely:
-$ git branch --list --all
-* master
-  remotes/origin/HEAD -> origin/master
-  remotes/origin/jedwards/mctupdate
-  remotes/origin/master
+`$ git branch --list`
 
-To create a branch locally:
+**To see what tags are available:**
+
+`$ git tag --list`
+
+**To see all branches locally and remotely:**
+
+`$ git branch --list --all`
+
+`* master`
+
+  `remotes/origin/HEAD -> origin/master`
+
+  `remotes/origin/jedwards/mctupdate`
+
+  `remotes/origin/master`
+
+**To create a branch locally:**
 
 All changes should be carried out on a branch. Changes include:
-the addition of a new feature (subcomponent/feature) 
-fixing a bug (subcomponent/bug_fix)
-documentation
-new tests
+* the addition of a new feature (subcomponent/feature) 
+* fixing a bug (subcomponent/bug_fix)
+* documentation
+* new tests
 
-To create a new branch from the master and check it out:
-$ git checkout master
-$ git branch new-branch
-$ git checkout new-branch
+**To create a new branch from the master and check it out:**
+
+`$ git checkout master`
+
+`$ git branch new-branch`
+
+`$ git checkout new-branch`
 
 -- or --
 
