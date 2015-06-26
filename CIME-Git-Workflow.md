@@ -298,7 +298,7 @@ See also: Pro Git section 6.2
 
 There are several ways to accomplish the main goal of creating a new CIME tag… but the prefered technique outlined below is recommended because it includes the most information in the repository itself (that is also visible on the website):
 
-Accept pull request via web interface
+**Accept pull request via web interface**
 
 Make sure your local repository is up-to-date with latest master from CESM-Development/cime
 
@@ -348,104 +348,123 @@ This page is for integrators who will be bringing in code or changes to code fro
 * <external_branchname> - refers to local branch created with git subtree split. In preparation for merging with an upstream repository.
 * <external_mergebranch> - refers to the branch on the external used for merging changes. Depending on the rules for the external, this may be master or an integration branch.
 
-1. Merge changes from external into CIME subtree (typical workflow)
+### Merge changes from external into CIME subtree (typical workflow)
 
 This workflow may be used repeatedly anytime new work is to be moved from an external into a CIME subtree.
 Create and switch to a branch in which to conduct the work as described in General Workflow above.
 
-Add external git repo to as a remote in your local repository copy 
- 	$ git remote add -f --tags <external_name> <external_url>
+**Add external git repo to as a remote in your local repository copy:** 
+
+`$ git remote add -f --tags <external_name> <external_url>`
  
-Merge  from external git repo to local CIME  
-  	$ git subtree pull --squash --prefix=externals/<external_subdir> <external_name> <external_commit>
+**Merge  from external git repo to local CIME:**
+  
+`$ git subtree pull --squash --prefix=externals/<external_subdir> <external_name> <external_commit>`
 
-Commit the change 
-$ git commit
+**Commit the change:**
+ 
+`$ git commit`
 
-Test and submit a pull request as described in the General Workflow
+Test and submit a pull request as described in the General Workflow and tag the commit.
 
-Tag the commit
-2. Push changes from a CIME subtree upstream to an external repo
+### Push changes from a CIME subtree upstream to an external repo
 
 This workflow is to be used any time changes to a CIME subtree should be pushed to the upstream external repository. For example, consider a bug fix made in the CIME MCT code. This workflow would allow contributing that fix upstream to MCT. Note that this workflow should not be used for the case where the CIME subdirectory was not brought into CIME as a subtree. That workflow is beyond the scope of this document.
 
-If necessary, add remote for updated external
-$ git remote 
+**If necessary, add remote for updated external:**
 
-If your remote is not listed, add it with 
-$ git remote add -f --tags <external_name> <external_url>
+`$ git remote `
 
-Push to the upstream external repository 
-$git subtree push --prefix externals/<external_subdir> <external_name> <external_mergebranch>
+**If your remote is not listed, add it with:**
+ 
+`$ git remote add -f --tags <external_name> <external_url>`
+
+**Push to the upstream external repository:**
+ 
+`$ git subtree push --prefix externals/<external_subdir> <external_name> <external_mergebranch>`
 
 Follow other procedures for updating the external. These rules may differ depending on the particular external workflow.
 
-Advanced Topics
-1. Insert new external subtree into CIME (one-time setup)
+***
+
+## Advanced Topics
+
+### Insert new external subtree into CIME (one-time setup)
 
 This workflow should only be used if CIME decides to adopt code from a new external. The resulting subtree will be a new subdirectory within CIME. This will typically be done once to be followed by the 'Merge Changes' workflow below.
 
 Create and switch to a branch in which to conduct the work.
 
-Add external git repo to as a remote in your local repository copy
-$ git remote add -f --tags <external_name> <external_url>
+**Add external git repo to as a remote in your local repository copy:**
 
-Add code from external git repo to CIME 
-$ git subtree add --squash --prefix=externals/<external_subdir> <external_name> <external_commit>
+`$ git remote add -f --tags <external_name> <external_url>`
 
-Commit the change
-$ git commit
+**Add code from external git repo to CIME:**
+ 
+`$ git subtree add --squash --prefix=externals/<external_subdir> <external_name> <external_commit>`
+
+**Commit the change:**
+
+`$ git commit`
 
 Test using stand-alone CIME driver tests. See the github CIME Development Guide wiki for details.
 
-Submit a pull request
+Submit a pull request and tag the commit.
 
-Tag the commit
+### Replace original (unmodified) CIME code with external subtree (one-time setup)
 
-2. Replace original (unmodified) CIME code with external subtree (one-time setup)
+This workflow should only be used if CIME code is being replaced with code from an external. This will typically be done once to be followed by the **'Push changes'** workflow above although it may also be used to bring in major external changes (e.g., upgrade to PIO 2).
 
-This workflow should only be used if CIME code is being replaced with code from an external. This will typically be done once to be followed by the '2. Push changes' workflow above although it may also be used to bring in major external changes (e.g., upgrade to PIO 2).
+**Verify that the external code in the CIME repository has not been modified since the initial commit:**
 
-Verify that the external code in the CIME repository has not been modified since the initial commit (
-$ cd <external-subdir>
-$ git diff --name-only <tag_name>
+`$ cd <external-subdir>`
 
-If there are changes (non-blank output), follow the 'Merge changes from external into CIME subtree' workflow below (unless the changes are deemed not necessary).
+`$ git diff --name-only <tag_name>`
+
+If there are changes (non-blank output), follow the **'Merge changes from external into CIME subtree'** workflow below (unless the changes are deemed not necessary).
 
 Create and switch to a branch in which to conduct the work.
 
-Add external git repo as a remote in your local repository copy 
-$ git remote add -f --tags <external_name> <external_url>
+**Add external git repo as a remote in your local repository copy:**
 
-Example:  
-$ git remote add -f --tags MCTorigin https://github.com/MCSclimate/MCT
+`$ git remote add -f --tags <external_name> <external_url>`
 
-Remove the code from your working copy 
-$ git rm -r <external-subdir>
+**Example:**
 
-Do step 1 “Insert new external subtree” above.
+`$ git remote add -f --tags MCTorigin https://github.com/MCSclimate/MCT`
+
+**Remove the code from your working copy:**
+ 
+`$ git rm -r <external-subdir>`
+
+Do step **'Insert new external subtree'** above.
 
 
+***
 
-
-FAQs
+## FAQs
 
 Many questions can be answered by using the following resources.
-From the web:
+
+**From the web:**
+
 search the Pro Git on-line reference using the Search Entire Site search box.
 search the Github help site by clicking on the Help link in the top menu.
 For CIME specific help, see this document and the Github CIME wiki.
 
-From the command-line:
-$ git help
-$ git help <COMMAND>
+**From the command-line:**
 
-Beware, you may need to look in both places as the command line help documentation may not be up-to-date with the web documentation and visa-versa. For example, if you want to know how to sort the list of tags from a git command line
-$ git help tag
+`$ git help`
+
+`$ git help <COMMAND>`
+
+Beware, you may need to look in both places as the command line help documentation may not be up-to-date with the web documentation and visa-versa. For example, if you want to know how to sort the list of tags from a git command line:
+
+`$ git help tag`
 
 doesn’t include the --sort option but the web documentation does and states:
 
-“--sort=<type>
+“--sort=<type> - 
 Sort in a specific order. Supported type is "refname" (lexicographic order), "version:refname" or "v:refname" (tag names are treated as versions). The "version:refname" sort order can also be affected by the "versionsort.prereleaseSuffix" configuration variable. Prepend "-" to reverse sort order. When this option is not given, the sort order defaults to the value configured for the tag.sortvariable if it exists, or lexicographic order otherwise. See git-config[1].”
 
 
