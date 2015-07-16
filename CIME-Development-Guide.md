@@ -8,7 +8,9 @@ Prior to integration and accepting a pull request:
 
 * CIME unit tests need to be run:
 
-    TODO - fortran/pfunit, perl and python tests need to be documented.
+    TODO - fortran/pfunit (santos/sacks)
+    TODO - perl (andre, shollenberger)
+    TODO - python (andre, ???)
 
 * CIME standalone tests need to be run from the CIME/scripts directory:
 
