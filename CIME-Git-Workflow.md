@@ -49,7 +49,9 @@ Git needs to be configured once locally on each machine for each developer. The 
 
 The “push.default simple” configuration ensures that only the currently checked out local branch will be pushed to the remote repository (i.e. your fork on GitHub). This setting is unnecessary for Git 2.0 or later, but it helps when using a slightly older version. If there is a problem with this setting, it may be because your version of Git is very out-of-date, and you need to find or acquire a new version on your system.
 
-All CIME commits are required use the following commit template:
+All CIME commits are required to use the following commit template:
+
+***
 
     [ 50 character, one line summary ]
 
@@ -62,9 +64,11 @@ All CIME commits are required use the following commit template:
     Test namelist changes: 
     Test status: [bit for bit, roundoff, climate changing]
 
-    Fixes: [#XYZ]
+    Fixes: [CIME Github issue #]
 
     Code review: 
+
+***
 
 You can configure git to use this template automatically:
 
