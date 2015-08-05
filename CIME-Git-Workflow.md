@@ -49,6 +49,21 @@ Git needs to be configured once locally on each machine for each developer. The 
 
 The “push.default simple” configuration ensures that only the currently checked out local branch will be pushed to the remote repository (i.e. your fork on GitHub). This setting is unnecessary for Git 2.0 or later, but it helps when using a slightly older version. If there is a problem with this setting, it may be because your version of Git is very out-of-date, and you need to find or acquire a new version on your system.
 
+All CIME commits should use the following commit template:
+
+--- 50 character, one line summary ---
+
+Description of the changes in this commit. It should be enough
+information for someone not following this development to understand.
+
+Test suite: 
+Test baseline: 
+Test namelist changes: 
+Test status: bit for bit, roundoff, climate changing
+
+Fixes #XYZ
+
+Code reviews:
 **Convenient (but not required) settings:**
 
 `$ git config --global color.ui true # note - true is the default`
@@ -466,5 +481,4 @@ doesn’t include the --sort option but the web documentation does and states:
 
 “--sort=<type> - 
 Sort in a specific order. Supported type is "refname" (lexicographic order), "version:refname" or "v:refname" (tag names are treated as versions). The "version:refname" sort order can also be affected by the "versionsort.prereleaseSuffix" configuration variable. Prepend "-" to reverse sort order. When this option is not given, the sort order defaults to the value configured for the tag.sortvariable if it exists, or lexicographic order otherwise. See git-config[1].”
-
 
