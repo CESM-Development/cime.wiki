@@ -169,6 +169,19 @@ All changes should be carried out on a branch. Changes include:
 
 `$ git checkout -b new-branch master`
 
+**Tools for viewing the commit logs and project history:**
+
+If you have X11 installed and X11 forwarding setup for ssh, then you can launch the builtin git GUI
+from the command line:
+
+`$ gitk`
+
+-- or --
+
+`$ git log --oneline --first-parent`
+
+(Bill S. - please add your thoughts on using the command line interface to retrieve useful logging information)
+
 **To create a new branch starting from an existing tag or branch, and check it out:**
 
 `$ git branch some-old-tag-or-branch new_branch`
@@ -234,9 +247,17 @@ https://github.com/bandre-ucar/cime-dev-tools
 
 `$ git commit`
 
-**Optional step - To tag the committed change:**
+Note: do not use git commit -m. Always allow git to open an editor and use the commit template.
+
+**Optional step - To tag the committed change to your local:**
 
 `$ git tag [tagname]`
+
+**Optional step - To create a release tag for CIME, all tags are required to be annotated:**
+
+`$ git tag -a [tagname]`
+
+(Ben is checking on this to be sure the -a bring up what we need)
 
 **To delete an existing tag:**
 
@@ -297,6 +318,8 @@ It’s important to note that the git fetch command only pulls the data to your 
 See also: Pro Git section 2.5
 
 ### Merge upstream changes into your local branch
+
+(Bill, will you add to this section so that history is maintained in the way we've discussed.)
 
 Now that the local repo is updated with upstream information, you can merge those changes into a local branch.
 
