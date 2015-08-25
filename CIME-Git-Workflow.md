@@ -75,14 +75,14 @@ You can configure git to use this template automatically:
     # save the template to ~/.cime-commit-template.txt
 
     # onetime setup for all repos you use on this machine
-    git config —global commit.template $HOME/.cime-commit-template.txt
+    git config --global commit.template $HOME/.cime-commit-template.txt
 
     # per sandbox setup if you have different templates for different projects
     cd /path/to/sandbox
     git config commit.template $HOME/.cime-commit-template.txt
 
     # configure the default editor
-    git config --global core.editor [editor of your choice: emacs, vi, vim, etc]`
+    git config --global core.editor [editor of your choice: emacs, vi, vim, etc]
 
 Note that this template is only used when you type `git commit`. If you use `git commit -m` the template is ignored.
 
