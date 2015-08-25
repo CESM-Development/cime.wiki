@@ -171,7 +171,7 @@ All changes should be carried out on a branch. Changes include:
 
 **Tools for viewing the commit logs and project history:**
 
-If you have X11 installed and X11 forwarding setup for ssh, then you can launch the builtin git GUI
+If you have X11 installed and X11 forwarding setup for ssh, then you can launch the built in git GUI
 from the command line:
 
 `$ gitk`
