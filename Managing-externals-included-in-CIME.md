@@ -15,7 +15,7 @@ Some Terminology
 
 ***
 
-## Insert new external subtree into ACME (one-time setup)
+## Insert new external subtree into CIME (one-time setup)
 
 This workflow should only be used if CIME decides to adopt code from a new external. The resulting subtree will be a new subdirectory within CIME. This will typically be done once to be followed by the 'Merge Changes' workflow below.
 
@@ -29,17 +29,17 @@ This workflow should only be used if CIME decides to adopt code from a new exter
 
 This workflow should only be used if original (v0.0) CIME code is being replaced with code from an external. This will typically be done once to be followed by the 'Merge Changes' workflow below.
 
-1. Verify that the external code in the CIME repository has been not been modified since the initial commit (cd <external-subdir>; git diff --name-only v0.0 .). If there are changes (non-blank output), follow the 'Merge changes from external into ACME subtree' workflow below.
+1. Verify that the external code in the CIME repository has been not been modified since the initial commit (cd <external-subdir>; git diff --name-only v0.0 .). If there are changes (non-blank output), follow the 'Merge changes from external into CIME subtree' workflow below.
 1. Create and switch to a branch in which to conduct the work. Be sure to follow the branch naming conventions and other development practices. The branch name should follow the form github-username/component/component.<version>-import.
 1. Add external git repo to as a remote in your local repository copy (git remote add -f --tags <external_name> <external_url>).
 1. Remove the code from your working copy (git rm -r <external-subdir>).
-1. Add code from external git repo to ACME (git read-tree --prefix=<external_subdir>/ -u <external_commit>).
+1. Add code from external git repo to CIME (git read-tree --prefix=<external_subdir>/ -u <external_commit>).
 1. Commit the change (git commit).
 1. Test and submit a pull request as defined in the development practices page.
 
 ## Merge changes from external into CIME subtree (typical workflow)
 
-This workflow may be used repeatedly anytime new work is to be moved from an external into an ACME subtree.
+This workflow may be used repeatedly anytime new work is to be moved from an external into an CIME subtree.
 
     Create and switch to a branch in which to conduct the work. Be sure to follow the branch naming conventions and other development practices. The branch name should follow the form github-username/component/component.<version>-import.
     Add external git repo to as a remote in your local repository copy (git remote add -f --tags <external_name> <external_url>).
