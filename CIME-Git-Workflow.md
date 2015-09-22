@@ -180,8 +180,6 @@ from the command line:
 
 `$ git log --oneline --first-parent`
 
-(Bill S. - please add your thoughts on using the command line interface to retrieve useful logging information)
-
 **To create a new branch starting from an existing tag or branch, and check it out:**
 
 `$ git branch some-old-tag-or-branch new_branch`
@@ -318,8 +316,6 @@ It’s important to note that the git fetch command only pulls the data to your 
 See also: Pro Git section 2.5
 
 ### Merge upstream changes into your local branch
-
-(Bill, will you add to this section so that history is maintained in the way we've discussed.)
 
 Now that the local repo is updated with upstream information, you can merge those changes into a local branch.
 
