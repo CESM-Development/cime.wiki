@@ -387,16 +387,20 @@ There are a number of possible workflows for doing this merge. One that is strai
 
     # Make sure your local version of master is identical to upstream
     # Note: The 'reset --hard' command is potentially destructive.
-    # However, it should be okay in this case since your local version of master should never be ahead of upstream/master.
-    # If you'd like to be sure of this, you can run 'git status' after checking out master, and before running 'git reset'
-    # - if this says that your branch is ahead of upstream/master, then you have made commits to your local master that you never pushed upstream
-    # In this case, you need to fix this problem before continuing
+    # However, it should be okay in this case since your local version of master
+    # should never be ahead of upstream/master.
+    # If you'd like to be sure of this, you can run 'git status' after checking out
+    # master, and before running 'git reset' - if this says that your branch is ahead
+    # of upstream/master, then you have made commits to your local master that you
+    # never pushed upstream.
+    # In this case, you need to fix this problem before continuing.
     git fetch upstream
     git checkout master
     git reset --hard upstream/master
 
     # Merge new changes into master
-    # It is VERY important that you use --no-ff here, so that 'git log --first-parent' works as expected
+    # It is VERY important that you use --no-ff here, 
+    # so that 'git log --first-parent' works as expected.
     git merge --no-ff GITUSER/NEWBRANCH
 
     # Push new master to CESM-Development
