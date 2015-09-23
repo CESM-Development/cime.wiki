@@ -95,9 +95,15 @@ Note that this template is only used when you type `git commit`. If you use `git
 
 `$ git config --global diff.algorithm histogram`
 
+`$ git config --global merge.ff false`
+
+`$ git config --global pull.ff only`
+
 Note that if you use typical *nix environment variables to set an editor (e.g. using $EDITOR), Git will pick that up automatically even if you don’t add a setting to .gitconfig.
 
 The diff.algorithm option will generate better patches than the default.
+
+The merge.ff and pull.ff settings are mainly important if you are integrating changes back to master. Setting merge.ff=false is equivalent to specifying --no-ff when you do a merge; this is important when merging to master in order to maintain a clean history using 'git log --first-parent'. Setting pull.ff=only prevents you from using 'git pull' if your local branch has evolved. If you truly want to merge the changes from the remote with those on your local branch, then you will need to do so with git fetch + git merge (which will generate a merge commit). But, in order to maintain a clean history using 'git log --first-parent', we never want merge commits generated when updating your local copy of master. Setting pull.ff=only ensures that this will be true, as long as you only try to update your local copy of master using 'git pull'.
 
 Git needs to be setup once per clone to use any CIME specific commit templates and hooks.
 
@@ -523,4 +529,3 @@ doesn’t include the --sort option but the web documentation does and states:
 
 “--sort=<type> - 
 Sort in a specific order. Supported type is "refname" (lexicographic order), "version:refname" or "v:refname" (tag names are treated as versions). The "version:refname" sort order can also be affected by the "versionsort.prereleaseSuffix" configuration variable. Prepend "-" to reverse sort order. When this option is not given, the sort order defaults to the value configured for the tag.sortvariable if it exists, or lexicographic order otherwise. See git-config[1].”
-
