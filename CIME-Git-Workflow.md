@@ -415,7 +415,7 @@ Occasionally, you may see a message like this:
     hint: 'git pull') before pushing again.
     hint: See the 'Note about fast-forwards' in 'git push --help' for details. 
 
-**Do NOT follow the suggestion of doing a 'git pull' (or a 'git merge') into your local copy of master!** Doing so results in a messy history that does not summarize nicely with 'git log --first-parent'. Instead, you should discard your changes and redo the merge:
+**Do NOT follow the suggestion of doing a 'git pull' (or a 'git merge') into your local copy of master!** Doing a non-fast-forward merge to update your local copy of master results in a messy history that does not summarize nicely with 'git log --first-parent'. Instead, you should discard your changes and redo the merge:
 
     git fetch upstream
     git reset --hard upstream/master
