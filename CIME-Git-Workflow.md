@@ -424,7 +424,7 @@ Occasionally, you may see a message like this:
 
 #### What form should the merge commit message take?
 
-Merge commit messages should follow the same template as regular commits (given above). **Following this template is even more important for merge commits than for regular commits, because these will be the only commits visible with a summarized log ('git log --first-parent').** Thus, be sure to document what testing was done on this topic branch, along with a summary of changes being made with this merge.
+Merge commit messages should follow the same template as regular commits (given above). **Following this template is even more important for merge commits than for regular commits, because these will be the only commits visible with a summarized log ('git log --first-parent').** Thus, be sure to document what testing was done on this topic branch, along with a summary of changes being made with this merge. Note that, even if you have configured git so that it uses the commit template by default, it will not be used for merge commits (and of course would not be used when you do the merge via the web interface), so you will need to manually copy and paste the commit template into your log message, then edit it.
 
 ### To create a new tag of master
 
