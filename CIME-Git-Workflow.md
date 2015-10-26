@@ -66,6 +66,8 @@ All CIME commits are required to use the following commit template:
 
     Fixes: [CIME Github issue #]
 
+    User interface changes?: [Yes (describe what changes), No]
+
     Code review: 
 
 ***
