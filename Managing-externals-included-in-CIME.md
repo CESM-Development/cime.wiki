@@ -31,7 +31,7 @@ This workflow should only be used if original (v0.0) CIME code is being replaced
 
 1. Verify that the external code in the CIME repository has been not been modified since the initial commit (cd <external-subdir>; git diff --name-only v0.0 .). If there are changes (non-blank output), follow the 'Merge changes from external into CIME subtree' workflow below.
 1. Create and switch to a branch in which to conduct the work. Be sure to follow the branch naming conventions and other development practices. The branch name should follow the form github-username/component/component.<version>-import.
-1. Add external git repo to as a remote in your local repository copy (git remote add -f --tags <external_name> <external_url>).
+1. Add external git repo to as a remote in your local repository copy (git remote add -f <external_name> <external_url>).
 1. Remove the code from your working copy (git rm -r <external-subdir>).
 1. Add code from external git repo to CIME (git read-tree --prefix=<external_subdir>/ -u <external_commit>).
 1. Commit the change (git commit).
@@ -41,14 +41,14 @@ This workflow should only be used if original (v0.0) CIME code is being replaced
 
 This workflow may be used repeatedly anytime new work is to be moved from an external into an CIME subtree.
 
-    Create and switch to a branch in which to conduct the work. Be sure to follow the branch naming conventions and other development practices. The branch name should follow the form github-username/component/component.<version>-import.
-    Add external git repo to as a remote in your local repository copy (git remote add -f --tags <external_name> <external_url>).
-    Merge  from external git repo to CIME (git merge --squash -X subtree=<external_subdir> --no-commit <external_commit>).
-    Commit the change (git commit).
-    Test and submit a pull request as defined in the development practices page.
+1. Create and switch to a branch in which to conduct the work. Be sure to follow the branch naming conventions and other development practices. The branch name should follow the form github-username/component/component.<version>-import.
+2. Add external git repo to as a remote in your local repository copy (git remote add -f --tags <external_name> <external_url>).
+3. Merge  from external git repo to CIME (git merge --squash -X subtree=<external_subdir> --no-commit <external_commit>).
+4. Commit the change (git commit).
+5. Test and submit a pull request as defined in the development practices page.
 
 ## Split changes from an CIME subtree for merging with an external repo
 
 This workflow is to be used any time changes to an CIME subtree should be shared with the source external repository. For example, consider a bug fix made in the CIME MCT code. This workflow would allow contributing that fix upstream to MCT. Note that this workflow should not be used for the case where the CIME subdirectory was not brought into CIME as a subtree. That workflow is beyond the scope of this document.
 
-    Pull changes from the CIME subtree into a new branch (git subtree split -P <external_subdir> -b <external_branchname>).
++ Pull changes from the CIME subtree into a new branch (git subtree split -P <external_subdir> -b <external_branchname>).
