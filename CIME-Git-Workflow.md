@@ -401,8 +401,12 @@ There are a number of possible workflows for doing this merge. One that is strai
     git reset --hard upstream/master
 
     # Merge new changes into master
+    #
     # It is VERY important that you use --no-ff here, 
     # so that 'git log --first-parent' works as expected.
+    #
+    # git will open a commit message in your editor;
+    # you should fill this in with details as noted below
     git merge --no-ff GITUSER/NEWBRANCH
 
     # Push new master to CESM-Development
