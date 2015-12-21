@@ -88,6 +88,9 @@ You can configure git to use this template automatically:
 
 Note that this template is only used when you type `git commit`. If you use `git commit -m` the template is ignored.
 
+If you use the github web interface to issue a pull request, please remember to cut-n-paste the contents of
+the commit template into the comment field of the pull request web form.
+
 
 **Convenient (but not required) settings:**
 
