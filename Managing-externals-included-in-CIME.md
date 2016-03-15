@@ -1,3 +1,8 @@
+I found the instructions below confusing at best - in the most recent merge of pio2 and pyCECT I followed the instructions at https://git-scm.com/book/en/v1/Git-Tools-Subtree-Merging - Jim
+
+
+
+
 There are several external tools (e.g., PIO, MCT) which are included in CIME to ease its use in Earth Models. This page has some instructions for moving changes to externals into CIME and for contributing changes from CIME back to the originating external.
 
 There are four possible workflows; Inserting in a new external into CIME as a subtree, replacing original CIME code with an external subtree, merging in changes from an external into a CIME subtree, and pulling changes from a CIME subtree to merge back to an external. Each workflow is outlined below followed by sections showing details for various workflow step types. Read the conditions at the top of each workflow to be sure to choose the correct one.
