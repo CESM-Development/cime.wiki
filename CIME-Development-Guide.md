@@ -8,7 +8,7 @@ Prior to integration and accepting a pull request:
 
 * CIME unit tests need to be run:
 
-    * TODO - fortran/pfunit (santos/sacks)
+    * Fortran: From the top-level directory in cime, follow the instructions in README.unit_testing (currently only works out-of-the-box on yellowstone)
     * TODO - perl (andre, shollenberger)
     * TODO - python (andre, ???)
 
