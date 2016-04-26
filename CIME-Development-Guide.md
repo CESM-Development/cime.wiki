@@ -28,3 +28,5 @@ To check results:
     cd /some/path/tests-cime-27dbd045
     ./cs.status
 ```
+* For small changes, run the -component drv tests for the intel compiler on Yellowstone as well as the nag and pgi compilers on Hobart.
+* For significant changes, the CESM prealpha tests should also be run on Yellowstone (intel).
