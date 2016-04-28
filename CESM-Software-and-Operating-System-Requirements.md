@@ -6,7 +6,7 @@ The following are the external system and software requirements for installing a
 * CMake 2.8.6 or newer 
 * NetCDF 4.3.2 or newer, 4.3.3.1 recommended
 * Subversion client version 1.4.2 or greater
-* Fortran (2003 recommended, 90 required) and C compilers. PGI, Intel, and xlf are recommended compilers
+* Fortran (2003 recommended, 90 required) and C compilers. PGI (15.1+), Intel, and xlf are recommended compilers
 * MPI (although CESM does not absolutely require it for running on one processor)
 * PNetcdf 1.6.0 is required and 1.6.1 is recommended
 * Python 2.7 or newer
