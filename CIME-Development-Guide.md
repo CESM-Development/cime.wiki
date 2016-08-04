@@ -16,12 +16,10 @@ Prior to integration and accepting a pull request:
 
 ```bash
     ./create_test \
-        -component drv \
-        -xml_mach yellowstone \
-        -xml_compiler intel \
-        -xml_category prealpha \
-        -xml_list ../driver_cpl/cime_config/testdefs/testlist_drv.xml \
-        -testroot /some/path/tests-cime-27dbd045 -testid 27dbd045
+        --xml-compiler intel \
+        --xml-category prealpha \
+        --xml-testlist ../driver_cpl/cime_config/testdefs/testlist_drv.xml \
+        --test-root /some/path/tests-cime-27dbd045 --test-id 27dbd045
 ```
 To check results:
 ```bash
