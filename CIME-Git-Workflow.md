@@ -494,7 +494,7 @@ Create and switch to a branch in which to conduct the work as described in Gener
 
 **Add external git repo to as a remote in your local repository copy:** 
 
-`$ git remote add -f --tags <external_name> <external_url>`
+`$ git remote add -f <external_name> <external_url>`
  
 **Merge  from external git repo to local CIME:**
   
@@ -516,7 +516,7 @@ This workflow is to be used any time changes to a CIME subtree should be pushed 
 
 **If your remote is not listed, add it with:**
  
-`$ git remote add -f --tags <external_name> <external_url>`
+`$ git remote add -f <external_name> <external_url>`
 
 **Push to the upstream external repository:**
  
