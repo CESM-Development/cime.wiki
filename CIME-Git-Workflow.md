@@ -356,7 +356,9 @@ If you are working on or testing the same changes on multiple machines, you may 
 
 See also: Pro Git section 3.5
 
-**Submit a pull request to merge your branch back into the upstream remote**
+### [Bring your branch up to date with master using rebase](https://github.com/ESMCI/cime/wiki/Rebase)
+
+### Submit a pull request to merge your branch back into the upstream remote
 
 From the GitHub web site, directly after a git push origin command, there are numerous options for submitting a pull request for your branch. You can always click on the “Pull Request” links and associated icons to issue a pull request.
 
