@@ -1,3 +1,5 @@
+## ** DEPRECATED **
+
 I found the instructions below confusing at best - in the most recent merge of pio2 and pyCECT I followed the instructions at https://git-scm.com/book/en/v1/Git-Tools-Subtree-Merging - Jim
 
 
